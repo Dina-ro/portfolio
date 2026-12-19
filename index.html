@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dina Romani Reichkind · How I think</title>
+<link rel="preload" href="f/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="f/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="f/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="description" content="Portfolio of Dina Romani Reichkind: brand strategy, logo design, copywriting, social media management and marketing mentoring for small businesses and creators. Projects shown through the thinking behind them. Based in Portugal, working in English and Hebrew.">
 <meta name="author" content="Dina Romani Reichkind">
 <meta property="og:type" content="website">
@@ -213,9 +214,9 @@ footer small{display:block;margin-top:32px;color:var(--mu2);font-size:13px;line-
 <div id="home">
 <header id="hero" class="band">
 <div class="drift" aria-hidden="true">
-<img src="i/cv_green.jpg" alt="" style="left:4%;top:16%;width:9vw">
-<img src="i/m_pt1.jpg" alt="" style="right:6%;top:30%;width:7vw">
-<img src="i/hd_chair.jpg" alt="" style="left:9%;bottom:12%;width:6vw">
+<img src="t/cv_green.webp" alt="" decoding="async" style="left:4%;top:16%;width:9vw">
+<img src="t/m_pt1.webp" alt="" decoding="async" style="right:6%;top:30%;width:7vw">
+<img src="t/hd_chair.webp" alt="" decoding="async" style="left:9%;bottom:12%;width:6vw">
 </div>
 <div class="w top"><span class="id"><svg viewBox="0 0 1840 1840" aria-hidden="true"><use href="#ring"/></svg>Dina Romani Reichkind</span><a href="#contact" class="cta">Get in touch</a></div>
 <div class="hc">
@@ -264,7 +265,7 @@ const D={"P": [{"id": "beit-hadoar", "name": "Beit HaDoar", "featured": 1, "cove
 const $=i=>document.getElementById(i);
 const T=k=>'t/'+k+'.webp',F=k=>'i/'+k+'.jpg';
 const PH=k=>{const d=D.dims[k];return d&&d[2]?`background:${d[2]}`:''};
-const SS=k=>{const d=D.dims[k];const w=d?d[0]:1600;return `src="${T(k)}" srcset="${T(k)} ${Math.min(w,k.startsWith('cov')?1100:900)}w, ${F(k)} ${w}w"`};
+const SS=(k,big)=>{const d=D.dims[k];const w=d?d[0]:1600;const tw=Math.min(w,k.startsWith('cov')?1100:900);return big?`src="${T(k)}" srcset="${T(k)} ${tw}w, ${F(k)} ${w}w"`:`src="${T(k)}"`};
 const pre=new Set();const prefetch=ks=>ks.forEach(k=>{if(!k||pre.has(k))return;pre.add(k);const im=new Image();im.decoding='async';im.src=T(k)});
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cap1=s=>s.charAt(0).toUpperCase()+s.slice(1);
@@ -316,7 +317,7 @@ vw.addEventListener('click',e=>{if(e.target.classList.contains('vi'))vclose()});
 /* project page */
 let homeY=0;const DM=D.dims;
 const ar=k=>{const d=DM[k];return d?d[0]/d[1]:1};
-const fig=(k,c,idx,cls)=>{const d=DM[k]||[800,1000];return `<figure class="${cls||''}"><button data-v="${idx}" aria-label="View image: ${esc(c)}"><img ${SS(k)} sizes="(max-width:760px) 50vw, 33vw" style="${PH(k)}" alt="${esc(c)}" loading="lazy" decoding="async" width="${d[0]}" height="${d[1]}"></button>${c?`<figcaption>${esc(c)}</figcaption>`:''}</figure>`};
+const fig=(k,c,idx,cls)=>{const d=DM[k]||[800,1000];return `<figure class="${cls||''}"><button data-v="${idx}" aria-label="View image: ${esc(c)}"><img ${SS(k)} style="${PH(k)}" alt="${esc(c)}" loading="lazy" decoding="async" width="${d[0]}" height="${d[1]}"></button>${c?`<figcaption>${esc(c)}</figcaption>`:''}</figure>`};
 const layout=(items,add)=>{const n=items.length;if(!n)return '';
  const land=items.filter(([k])=>ar(k)>1.15).length,cls=n===1?(ar(items[0][0])>1.15?'a1 wide':'a1'):n===2?'a2':n===3?'a3':(land>n/2?'a2':'a4');
  return `<div class="art ${cls}">${items.map(([k,c])=>fig(k,c,add(k,c))).join('')}</div>`};
@@ -325,7 +326,7 @@ const renderP=i=>{const p=P[i];const list=[];const add=(k,c)=>{list.push([k,c]);
 let h=`<div class="pvbar w"><a href="${bh}" data-back>← ${bl}</a><span class="pvn">${i+1} / ${P.length}</span></div>
 <header class="pvh w"><p class="eb kind">${p.own?'Own project':'Client project'}</p><h1 class="sf">${esc(p.name)}</h1><p class="ctx">${esc(p.context)}</p><ul class="roles">${p.roles.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>${p.credit?`<p class="credit">${esc(p.credit)}</p>`:''}</header>`;
 const hi=add(p.hero,p.name+(p.featured?': selected work':''));
-h+=`<div class="pvhero${p.featured?' comp':''}" style="background:${p.bg}"><button data-v="${hi}" aria-label="View image: ${esc(p.name)}"><img ${SS(p.hero)} sizes="(max-width:1280px) 100vw, 1280px" style="${PH(p.hero)}" alt="${esc(p.name)}: lead artwork" fetchpriority="high" decoding="async" width="${(DM[p.hero]||[1600,1000])[0]}" height="${(DM[p.hero]||[1600,1000])[1]}"></button></div>`;
+h+=`<div class="pvhero${p.featured?' comp':''}" style="background:${p.bg}"><button data-v="${hi}" aria-label="View image: ${esc(p.name)}"><img ${SS(p.hero,1)} sizes="(max-width:760px) 100vw, 1280px" style="${PH(p.hero)}" alt="${esc(p.name)}: lead artwork" fetchpriority="high" decoding="async" width="${(DM[p.hero]||[1600,1000])[0]}" height="${(DM[p.hero]||[1600,1000])[1]}"></button></div>`;
 h+=`<div class="w"><section class="concept" aria-labelledby="cp"><h2 id="cp">The concept</h2><div>${p.concept.map(t=>`<p>${esc(t)}</p>`).join('')}</div></section>`;
 const extra=[];
 if(p.mark){const mi=add(p.mark[0],'Final mark');h+=`<section class="dec mk"><div class="dt"><h2>The mark</h2></div><div class="art a1 mark">${fig(p.mark[0],'',mi)}</div></section>`}
